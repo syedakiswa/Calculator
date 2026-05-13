@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Calculator Code Comparison</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        h2 {
+            background: #222;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        pre {
+            background: #111;
+            color: #00ffcc;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Calculator Code Comparison (Before vs After)</h2>
+
+    <!-- BEFORE SECTION -->
+    <div class="section">
+        <div class="label">❌ BEFORE (Repeated Code Version)</div>
+        <pre>
+let count = 0;
+
+function increase() {
+    let number1 = Number(document.getElementById("number-1").value)
+    let number2 = Number(document.getElementById("number-2").value)
+    let total = number1 + number2
+    document.getElementById("result").innerText = `Result: ${total}`
+}
+
+function decrease() {
+    let number1 = Number(document.getElementById("number-1").value)
+    let number2 = Number(document.getElementById("number-2").value)
+    let total = number1 - number2
+    document.getElementById("result").innerText = `Result: ${total}`
+}
+
+function multiply() {
+    let number1 = Number(document.getElementById("number-1").value)
+    let number2 = Number(document.getElementById("number-2").value)
+    let total = number1 * number2
+    document.getElementById("result").innerText = `Result: ${total}`
+}
+
+function divide() {
+    let number1 = Number(document.getElementById("number-1").value)
+    let number2 = Number(document.getElementById("number-2").value)
+
+    let message = document.getElementById("message")
+    let result = document.getElementById("result")
+
+    if (number2 == 0) {
+        message.innerText = "You can not divide by 0"
+        result.innerText = ""
+    } else {
+        let total = number1 / number2
+        result.innerText = `Result: ${total}`
+        message.innerText = ""
+    }
+}
+        </pre>
+    </div>
+
+    <!-- AFTER SECTION -->
+    <div class="section">
+        <div class="label">✅ AFTER (Clean & Reusable Code)</div>
+        <pre>
+let count = 0;
+
+function getvalue() {
+    return {
+        number1: Number(document.getElementById("number-1").value),
+        number2: Number(document.getElementById("number-2").value)
+    }
+}
+
+function showresult(value) {
+    document.getElementById("result").innerText = `Result: ${value}`
+}
+
+function increase() {
+    let { number1, number2 } = getvalue()
+    showresult(number1 + number2)
+}
+
+function decrease() {
+    let { number1, number2 } = getvalue()
+    showresult(number1 - number2)
+}
+
+function multiply() {
+    let { number1, number2 } = getvalue()
+    showresult(number1 * number2)
+}
+
+function divide() {
+    let { number1, number2 } = getvalue()
+
+    let message = document.getElementById("message")
+
+    if (number2 === 0) {
+        message.innerText = "You can not divide by 0"
+        document.getElementById("result").innerText = ""
+    } else {
+        showresult(number1 / number2)
+        message.innerText = ""
+    }
+}
+        </pre>
+    </div>
+
+    <!-- EXPLANATION -->
+    <div class="section">
+        <div class="label">📝 My Learning Note</div>
+        <pre>
+In my previous version of the code, I created 4 separate functions,
+and each function repeated the same logic for getting input values and performing operations.
+
+To improve my understanding, I created a new file to compare both approaches
+and to clearly see which one is better between the first version and this updated version.
+
+I am trying to think and build the logic on my own, so there may still be some mistakes in my code.
+However, I am actively learning and improving step by step.
+
+My main focus is not just writing working code, but also writing clean and efficient code,
+where repetition is avoided as much as possible.
+
+I am learning that good programming is not only about logic,
+but also about structuring code in a clean and reusable way.
+        </pre>
+    </div>
+
+</body>
+
+</html>
